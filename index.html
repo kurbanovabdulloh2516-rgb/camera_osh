@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Установка камер и сигнализации</title>
+<style>
+:root{
+  --black:#000;
+  --yellow:#ffc400;
+  --gray:#222;
+  --text:#fff;
+  --radius:10px;
+}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:white;
+}
+.container{max-width:1100px;margin:0 auto;padding:20px;}
+.header{
+  background:black;
+  position:sticky;top:0;z-index:50;
+  border-bottom:3px solid var(--yellow);
+}
+.logo{color:var(--yellow);text-decoration:none;font-size:22px;font-weight:700}
+.nav-box{display:flex;align-items:center;gap:20px;}
+.nav{margin-left:auto;display:flex;gap:16px;}
+.nav a{color:white;text-decoration:none;font-weight:600;padding:8px;border-radius:6px;}
+.nav a:hover{background:#333;}
+.menu-btn{display:none;background:black;border:2px solid var(--yellow);color:var(--yellow);padding:6px 10px;border-radius:6px}
+.hero{padding-bottom:30px;}
+.hero-text h1{color:var(--yellow);font-size:2rem;}
+.btn{
+  display:inline-block;background:var(--yellow);color:black;padding:10px 16px;
+  border-radius:var(--radius);font-weight:700;text-decoration:none;margin-top:10px;
+}
+.slider{position:relative;overflow:hidden;border-bottom:4px solid var(--yellow);}
+.slides{display:flex;transition:transform .4s;}
+.slide img{width:100%;height:350px;object-fit:cover;}
+.prev,.next{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(0,0,0,0.6);color:white;border:none;font-size:30px;
+  padding:10px 15px;border-radius:50%;cursor:pointer;
+}
+.prev{left:10px}
+.next{right:10px}
+.page h1{color:var(--yellow);}
+.card{
+  background:#222;padding:20px;border-radius:10px;border-left:5px solid var(--yellow);
+  margin-bottom:10px;
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;}
+.form{display:grid;gap:15px;max-width:500px;}
+.form input,.form select{
+  padding:10px;border-radius:8px;border:2px solid var(--yellow);background:black;color:white;
+}
+.footer{
+  background:black;color:white;text-align:center;padding:20px;margin-top:30px;
+  border-top:3px solid var(--yellow);
+}
+@media(max-width:820px){
+  .nav{display:none}
+  .menu-btn{display:block;margin-left:auto}
+}
+section{display:none;}
+section.active{display:block;}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav-box">
+    <a class="logo" href="#">Security Pro</a>
+    <nav class="nav">
+      <a href="#" data-target="home">Главная</a>
+      <a href="#" data-target="cameras">Камеры</a>
+      <a href="#" data-target="alarm">Сигнализация</a>
+      <a href="#" data-target="contact">Контакты</a>
+    </nav>
+    <button class="menu-btn">☰</button>
+  </div>
+</header>
+
+<main>
+  <!-- Главная -->
+  <section id="home" class="active">
+    <div class="hero">
+      <div class="slider" id="slider">
+        <div class="slides">
+          <div class="slide"><img src="https://www.myphone.kg/cache/files/23613.webp_w800_h800_resize.webp?t=1762054289"></div>
+          <div class="slide"><img src="https://abigrup.md/img_servicii/08202306480101272206.jpg"></div>
+          <div class="slide"><img src="https://ptukr.com/images/produkt/obshie/img_5c693e0ddb99e.jpg"></div>
+        </div>
+        <button class="prev">‹</button>
+        <button class="next">›</button>
+      </div>
+      <div class="container hero-text">
+        <h1>Требуются сотрудники</h1>
+        <p>Работа по установке камер видеонаблюдения, сигнализации, датчиков и охранных систем.</p>
+        <a class="btn" href="#" data-target="contact">Подать заявку</a>
+      </div>
+    </div>
+    <div class="container info">
+      <h2>Почему работать у нас?</h2>
+      <ul>
+        <li>Оплата вовремя</li>
+        <li>Обучение установке оборудования</li>
+        <li>Постоянные объекты</li>
+        <li>Дружная команда</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Камеры -->
+  <section id="cameras">
+    <div class="container page">
+      <h1>Установка камер видеонаблюдения</h1>
+      <p>Монтаж IP-камер, уличных, внутренних, домофонов и DVR-систем.</p>
+      <div class="cards">
+        <div class="card">Монтаж уличных камер</div>
+        <div class="card">Монтаж внутренних камер</div>
+        <div class="card">Установка видеорегистраторов</div>
+        <div class="card">Настройка удалённого доступа</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Сигнализация -->
+  <section id="alarm">
+    <div class="container page">
+      <h1>Установка охранной сигнализации</h1>
+      <p>Монтаж датчиков движения, вибрации, дыма, дверных датчиков.</p>
+      <div class="cards">
+        <div class="card">Датчики движения</div>
+        <div class="card">Датчики дыма</div>
+        <div class="card">Датчики двери/окна</div>
+        <div class="card">GSM сигнализация</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contact">
+    <div class="container page">
+      <h1>Подать заявку</h1>
+      <form class="form" onsubmit="sendWhatsApp(event)">
+        <label>Имя
+          <input type="text" id="name" required>
+        </label>
+        <label>Фамилия
+          <input type="text" id="surname" required>
+        </label>
+        <label>Телефон
+          <input type="text" id="phone" required>
+        </label>
+        <label>Выберите работу
+          <select id="job" required>
+            <option>Установка камер</option>
+            <option>Установка сигнализации</option>
+            <option>Монтаж датчиков</option>
+            <option>Прокладка кабеля</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Отправить</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">© Security Pro, 2025</div>
+</footer>
+
+<script>
+// === Меню и переключение секций ===
+const links = document.querySelectorAll('nav a, .hero-text a');
+const sections = document.querySelectorAll('main section');
+
+links.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = link.dataset.target;
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  });
+});
+
+// === Слайдер ===
+const slides = document.querySelector('.slides');
+const slide = document.querySelectorAll('.slide');
+let index = 0;
+
+document.querySelector('.next').addEventListener('click', () => {
+  index = (index + 1) % slide.length;
+  slides.style.transform = `translateX(${-index * 100}%)`;
+});
+
+document.querySelector('.prev').addEventListener('click', () => {
+  index = (index - 1 + slide.length) % slide.length;
+  slides.style.transform = `translateX(${-index * 100}%)`;
+});
+
+// === WhatsApp форма ===
+function sendWhatsApp(e) {
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const surname = document.getElementById('surname').value;
+  const phone = document.getElementById('phone').value;
+  const job = document.getElementById('job').value;
+  const message = `Заявка:\nИмя: ${name}\nФамилия: ${surname}\nТелефон: ${phone}\nРабота: ${job}`;
+  const number = '+996550606070';
+  const url = `https://wa.me/${number.replace(/\D/g,'')}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
